@@ -2,7 +2,7 @@
   "name": "Ultimatum",
   "short_name": "Ultimatum",
   "description": "Put something on the line, then finish before the clock runs out.",
-  "start_url": "/",
+  "start_url": "/app.html",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",

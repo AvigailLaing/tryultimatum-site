@@ -1,5 +1,5 @@
 // Small offline service worker. Versioned cache, never touches /api/*.
-const VERSION = 'ultimatum-v2';
+const VERSION = 'ultimatum-v3';
 // Legal pages are fetched network-first and kept in their own cache.
 const PAGES = 'ultimatum-pages-v2';
 
@@ -39,17 +39,17 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     // Only the app shell (/) is cached as the shell; other pages just go to the network.
-    const isShell = url.pathname === '/';
+    const isShell = url.pathname === '/app.html';
     e.respondWith(
       fetch(req)
         .then((res) => {
           if (res.ok && isShell) {
             const copy = res.clone();
-            caches.open(VERSION).then((c) => c.put('/', copy)).catch(() => {});
+            caches.open(VERSION).then((c) => c.put('/app.html', copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match('/').then((r) => r || caches.match('/offline.html') || Response.error()))
+        .catch(() => caches.match('/app.html').then((r) => r || caches.match('/offline.html') || Response.error()))
     );
     return;
   }
