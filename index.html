@@ -28,15 +28,16 @@ img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .big{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+.h{font-weight:800;letter-spacing:-.03em;line-height:1.05}
 
 /* top bar */
-.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px}
 .brand svg{width:28px;height:28px}
 .top nav{display:flex;align-items:center;gap:28px}
 .top nav a{text-decoration:none;font-weight:600;font-size:15px}
 .top nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:#fff;color:#000;text-decoration:none;font-weight:700;font-size:17px;border:2px solid #fff;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:#fff;color:#000;text-decoration:none;font-weight:700;font-size:17px;border:2px solid #fff;white-space:nowrap;transition:transform .15s}
 .btn:active{transform:scale(.97)}
 .btn.line{background:transparent;color:#fff}
 .btn.small{min-height:42px;padding:0 18px;font-size:15px}
@@ -68,7 +69,7 @@ img{display:block;max-width:100%;height:auto}
 .laptop-base{height:16px;margin:0 -5%;background:#1c1c1c;border-radius:0 0 18px 18px;box-shadow:0 2px 0 #2a2a2a}
 
 section{padding:140px 0 0}
-h2.big{font-size:min(9vw,96px)}
+h2.h{font-size:min(8vw,56px)}
 .lede{font-size:21px;max-width:640px;margin-top:22px}
 
 /* phone + computer */
@@ -77,23 +78,22 @@ h2.big{font-size:min(9vw,96px)}
 .duo .phone img{border-radius:28px}
 
 /* steps: a real sequence, so real numbers */
-.step{display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:center;padding:72px 0;border-top:2px solid #fff}
+.step{display:grid;grid-template-columns:1fr 320px;gap:64px;align-items:center;padding:64px 0}
 .step:first-of-type{border-top:0}
-.n{font-weight:900;font-style:italic;font-size:120px;line-height:.8;color:var(--red);letter-spacing:-.05em}
-.step h3{margin-top:24px;font-size:min(8vw,64px)}
+.n{font-weight:800;font-size:22px;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.step h3{margin-top:14px;font-size:min(7vw,40px)}
 .step p{margin-top:18px;font-size:21px;max-width:520px}
 @media (max-width:860px){.step{grid-template-columns:1fr;gap:36px}.step .phone{width:min(300px,80%)}}
 
 /* what can go out */
-.stakes{margin-top:48px}
-.stakes li{list-style:none;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.04em;line-height:.95;font-size:min(8.5vw,84px);padding:14px 0}
-.stakes li span{color:var(--red)}
+.stakes{margin-top:32px}
+.stakes li{list-style:none;font-weight:700;font-size:min(6vw,28px);line-height:1.25;padding:10px 0}
 .stakes{padding:0;margin-bottom:0}
 .note{margin-top:28px;font-size:19px;max-width:700px}
 
 /* rules: statements, no boxes */
-.rules{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px;margin-top:56px}
-.rules h3{font-size:min(7vw,44px)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:40px;max-width:980px}
+.rules h3{font-size:24px}
 .rules p{margin-top:12px;font-size:19px}
 @media (max-width:760px){.rules{grid-template-columns:1fr}}
 
@@ -121,7 +121,6 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
   body{font-size:17px}
   section{padding-top:96px}
   .hero .sub,.lede,.step p{font-size:19px}
-  .n{font-size:88px}
   .duo{padding-right:0;padding-bottom:40px}.duo .phone{width:34%;border-radius:20px;padding:4px;bottom:0}.duo .phone img{border-radius:16px}
   .laptop{padding:6px 6px 0;border-radius:10px 10px 0 0}
   .last{padding:120px 0 90px}
@@ -162,7 +161,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
 </div>
 
 <section id="iphone" aria-labelledby="duo-h">
-  <h2 class="big" id="duo-h">Your phone. Your laptop. Same clock.</h2>
+  <h2 class="h" id="duo-h">Your phone. Your laptop. Same clock.</h2>
   <p class="lede">It runs in your browser today. On iPhone, open it in Safari and add it to your home screen, and it opens like an app. The App Store version is on its way.</p>
   <div class="duo">
     <div class="laptop"><img loading="lazy" src="/welcome/10-desktop-home.jpg" width="1400" height="875" alt="Ultimatum in a laptop browser with an armed contract and this week's record"></div>
@@ -172,12 +171,12 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
 </section>
 
 <section id="how" aria-labelledby="how-h">
-  <h2 class="big" id="how-h">Four steps. No way out.</h2>
+  <h2 class="h" id="how-h">Four steps. No way out.</h2>
 
   <div class="step">
     <div>
       <div class="n" aria-hidden="true">1</div>
-      <h3 class="big">Name it.</h3>
+      <h3 class="h">Name it.</h3>
       <p>One task, written as a promise. "I will send the scholarship essay." Say what counts as done.</p>
     </div>
     <div class="phone"><img loading="lazy" src="/welcome/04-create.jpg" width="560" height="1213" alt="Typing the task: I will send the scholarship essay"></div>
@@ -186,7 +185,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
   <div class="step">
     <div>
       <div class="n" aria-hidden="true">2</div>
-      <h3 class="big">Set the clock.</h3>
+      <h3 class="h">Set the clock.</h3>
       <p>25 minutes, tonight, or an exact time. The last stretch turns red.</p>
     </div>
     <div class="phone"><img loading="lazy" src="/welcome/04b-create-clock.jpg" width="560" height="1213" alt="Choosing a one hour deadline"></div>
@@ -195,7 +194,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
   <div class="step">
     <div>
       <div class="n" aria-hidden="true">3</div>
-      <h3 class="big">Put it on the line.</h3>
+      <h3 class="h">Put it on the line.</h3>
       <p>A confession you wrote. A message to a friend who agreed to hold you to it. Money to someone you named. Hold the button to sign. From then on you can only make it worse.</p>
     </div>
     <div class="phone"><img loading="lazy" src="/welcome/04c-create-stakes.jpg" width="560" height="1213" alt="Picking the stake"></div>
@@ -204,7 +203,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
   <div class="step">
     <div>
       <div class="n" aria-hidden="true">4</div>
-      <h3 class="big">Prove it or pay up.</h3>
+      <h3 class="h">Prove it or pay up.</h3>
       <p>A photo of the finished thing before zero, and it is defused. Miss, and what you signed goes out.</p>
     </div>
     <div class="phone"><img loading="lazy" src="/welcome/05b-defused.jpg" width="560" height="1213" alt="A defused contract: Crisis averted"></div>
@@ -212,28 +211,28 @@ footer a:hover{text-decoration:underline;text-underline-offset:5px}
 </section>
 
 <section aria-labelledby="out-h">
-  <h2 class="big" id="out-h">What goes out if you miss.</h2>
+  <h2 class="h" id="out-h">What goes out if you miss.</h2>
   <ul class="stakes">
-    <li>A post <span>you wrote.</span></li>
-    <li>A text to a friend <span>who said yes.</span></li>
-    <li>$20 to someone <span>you would hate to pay.</span></li>
-    <li>A penalty <span>you chose.</span></li>
+    <li>A post you wrote.</li>
+    <li>A text to a friend who said yes.</li>
+    <li>$20 to someone you would hate to pay.</li>
+    <li>A penalty you chose.</li>
   </ul>
   <p class="note">Automatic emails, texts, posts and card charges are being switched on now. Until each one is live, the app opens your words or the payment for you and you send it.</p>
 </section>
 
 <section aria-labelledby="rules-h">
-  <h2 class="big" id="rules-h">The rules.</h2>
+  <h2 class="h" id="rules-h">The rules.</h2>
   <div class="rules">
-    <div><h3 class="big">You write every word.</h3><p>Nothing goes out that you did not write and sign before the clock started.</p></div>
-    <div><h3 class="big">Friends say yes first.</h3><p>A friend only hears from you after they agree, and they can stop it any time.</p></div>
-    <div><h3 class="big">Only worse once armed.</h3><p>You get two minutes to undo. After that you can raise the stakes or shorten the clock. Nothing else.</p></div>
-    <div><h3 class="big">Your photos stay put.</h3><p>Proof stays on your phone. No account, no ads, no tracking.</p></div>
+    <div><h3 class="h">You write every word.</h3><p>Nothing goes out that you did not write and sign before the clock started.</p></div>
+    <div><h3 class="h">Friends say yes first.</h3><p>A friend only hears from you after they agree, and they can stop it any time.</p></div>
+    <div><h3 class="h">Only worse once armed.</h3><p>You get two minutes to undo. After that you can raise the stakes or shorten the clock. Nothing else.</p></div>
+    <div><h3 class="h">Your photos stay put.</h3><p>Proof stays on your phone. No account, no ads, no tracking.</p></div>
   </div>
 </section>
 
 <section id="questions" aria-labelledby="q-h">
-  <h2 class="big" id="q-h">Questions.</h2>
+  <h2 class="h" id="q-h">Questions.</h2>
   <div class="faq">
     <details><summary>Does it post and send for me?</summary><p>That is where it is going. Automatic emails, texts and posts to your own account are being switched on now, and you will see the exact words before you arm. Today the app opens the post or message with your words in it and you press send.</p></details>
     <details><summary>Does it take my money?</summary><p>Card holds that charge only if you miss are coming next. Today a money stake is a pledge you pay yourself, and the app opens Venmo, Cash App or PayPal with the amount filled in.</p></details>
