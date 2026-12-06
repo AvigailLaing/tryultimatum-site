@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Ultimatum · Do it, or it goes out.</title>
+<meta name="description" content="Name a task, set a deadline, put up a stake you chose. Prove you did it before the clock hits zero.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-900-italic.woff2) format('woff2');font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --ink:#fff;--ink-2:#a1a1aa;--ink-3:#8f8f99;--line:#27272a;
+  --red:#dc2626;--red-ink:#f87171;--digit:#ef4444;--green:#22c55e;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:#000;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background-color:#000;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 2px 2px,rgba(255,255,255,.05) 1px,transparent 0);background-size:32px 32px;overflow-x:clip}
+.glow{position:absolute;top:0;left:0;right:0;height:560px;overflow:hidden;pointer-events:none;z-index:0}
+.glow::before{content:'';position:absolute;top:-170px;left:50%;width:1000px;max-width:none;height:420px;transform:translateX(-50%);border-radius:9999px;filter:blur(120px);background:rgb(127 29 29/.34)}
+.page{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:#fff}
+:focus-visible{outline:2px solid #ef4444;outline-offset:3px;border-radius:4px}
+.display{font-family:Inter,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.045em;line-height:.94;word-spacing:.1em;text-wrap:balance;font-kerning:normal;margin:0}
+.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-3);margin:0}
+.label.red{color:var(--red-ink)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:'zero' 1,'tnum' 1}
+p{margin:0}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.05em;font-size:20px;color:#fff;text-decoration:none}
+.mark{width:24px;height:24px;display:block}
+
+.nav-note{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-3)}
+
+/* card recipe (src/index.css .card) */
+.card{position:relative;border-radius:1rem;border:1px solid var(--line);background:linear-gradient(180deg,#141414,#0a0a0a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.02),0 1px 0 #000,0 12px 24px -12px rgba(0,0,0,.9)}
+.card-armed{border-color:rgba(220,38,38,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.02),0 1px 0 #000,0 12px 24px -12px rgba(0,0,0,.9),0 0 0 1px rgba(239,68,68,.35),0 0 40px -8px rgba(239,68,68,.35)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:#fff;color:#000;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+
+/* hero */
+.hero{display:grid;grid-template-areas:"head" "card" "cta";gap:28px;padding:52px 0 72px}
+.hero-head{grid-area:head}
+.hero-card{grid-area:card}
+.hero-cta{grid-area:cta}
+h1.display{font-size:clamp(46px,13.2vw,112px);margin:22px 0 22px;line-height:1.02}
+.lede{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:30em;font-weight:400}
+.quiet{margin-top:16px;font-size:13px;color:var(--ink-3);font-weight:500}
+
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(239,68,68,.25);background:rgba(239,68,68,.1);color:var(--red-ink);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;padding:3px 8px;border-radius:4px}
+.badge i{width:6px;height:6px;border-radius:50%;background:#ef4444}
+.tape{display:inline-block;color:#8f8f99;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.tape i{font-style:normal;color:#52525b}
+.contract{padding:20px}
+.contract-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.contract h2{font-size:19px;font-weight:700;margin:14px 0 2px;letter-spacing:-.01em}
+.contract .done{font-size:13px;color:var(--ink-3);font-weight:500}
+.readout{margin-top:16px;display:flex;justify-content:center;align-items:flex-start;gap:.04em;padding:.42em .15em .3em;border-radius:12px;border:1px solid rgba(127,29,29,.5);color:var(--digit);font-size:clamp(50px,17vw,84px);
+  background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(10,10,10,.55));box-shadow:inset 0 2px 8px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.04);font-weight:700}
+.unit{display:flex;flex-direction:column;align-items:center}
+.unit b{font-weight:700;line-height:1;display:block;letter-spacing:0}
+.unit span{font-family:Inter,sans-serif;font-size:10px;font-weight:700;color:var(--red-ink);margin-top:.5rem;line-height:1;letter-spacing:.1em}
+.sep{width:.6em;margin:0 -.13em;text-align:center;line-height:1;position:relative;top:-.045em;font-weight:700}
+.readout.final{background:#dc2626;border-color:#ef4444;color:#1a0000}
+.readout.final .unit span{color:rgba(26,0,0,.78)}
+.ticks{display:flex;gap:3px;margin-top:14px}
+.ticks i{flex:1;min-width:2px;height:12px;border-radius:1px;background:#27272a}
+.ticks i.on{background:#dc2626}
+.ticks i.edge{background:#f87171;box-shadow:0 0 8px rgba(248,113,113,.8)}
+.contract-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2.display{font-size:clamp(34px,8.6vw,60px);margin:14px 0 18px}
+.sec-lede{font-size:17px;color:var(--ink-2);max-width:32em;font-weight:400}
+
+/* how it works */
+.how{display:grid;gap:44px;align-items:center}
+.receipt{overflow:clip;border-bottom-left-radius:0;border-bottom-right-radius:0;--tooth:14px;--stub:46px;max-width:520px;
+  -webkit-mask:radial-gradient(circle 7px at 0 calc(100% - var(--stub)),#0000 97%,#000) 0 0/100% 100% no-repeat,radial-gradient(circle 7px at 100% calc(100% - var(--stub)),#0000 97%,#000) 0 0/100% 100% no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--tooth) 100%;
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 7px at 0 calc(100% - var(--stub)),#0000 97%,#000) 0 0/100% 100% no-repeat,radial-gradient(circle 7px at 100% calc(100% - var(--stub)),#0000 97%,#000) 0 0/100% 100% no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--tooth) 100%;
+  mask-composite:intersect}
+.receipt-body{padding:22px 22px 8px}
+.receipt-head{display:flex;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px dashed #3f3f46}
+.line{display:grid;grid-template-columns:34px 1fr;gap:6px 0;padding:18px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line .n{font-size:13px;color:var(--ink-3);padding-top:2px}
+.line h3{margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-3)}
+.line p{grid-column:2;font-size:17px;color:#fff;font-weight:600;line-height:1.4;margin-top:2px}
+.line p small{display:block;font-size:14px;font-weight:400;color:var(--ink-2);margin-top:3px}
+.line .fill{border-bottom:2px solid var(--red);padding-bottom:1px}
+.receipt-stub{display:flex;height:var(--stub);align-items:center;justify-content:space-between;gap:12px;padding:0 20px calc(var(--tooth)/2);border-top:1px dashed #3f3f46;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.stamp{position:absolute;top:14px;right:14px;z-index:5;pointer-events:none;display:inline-block;padding:.12em .5em .1em;border:3px solid currentColor;border-radius:6px;font-family:Inter,sans-serif;font-weight:900;font-style:italic;font-size:22px;line-height:1;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-7deg);opacity:.92;color:#ef4444;
+  -webkit-mask-image:radial-gradient(circle at 22% 38%,#0000 .8px,#000 1.3px),radial-gradient(circle at 71% 64%,#0000 .7px,#000 1.2px),radial-gradient(circle at 48% 22%,#0000 .6px,#000 1.1px);-webkit-mask-composite:source-in;
+  mask-image:radial-gradient(circle at 22% 38%,#0000 .8px,#000 1.3px),radial-gradient(circle at 71% 64%,#0000 .7px,#000 1.2px),radial-gradient(circle at 48% 22%,#0000 .6px,#000 1.1px);mask-composite:intersect}
+.stamp::after{content:'';position:absolute;inset:2px;border:1px solid currentColor;border-radius:3px;opacity:.5}
+.stamp.green{color:var(--green)}
+.js .stamp.wait{opacity:0}
+.js .stamp.slam{animation:stamp .42s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes stamp{0%{transform:rotate(-7deg) scale(1.7);opacity:0}60%{transform:rotate(-7deg) scale(.96);opacity:.95}100%{transform:rotate(-7deg) scale(1);opacity:.92}}
+
+/* phone frame */
+.phone{width:min(240px,100%);border:1px solid #3f3f46;border-radius:36px;padding:7px;background:#0a0a0a;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 40px -20px rgba(0,0,0,.95),0 0 0 1px #000}
+.phone img{display:block;width:100%;height:auto;border-radius:29px;background:#000}
+.phone-cap{margin-top:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-3);text-align:center}
+.phone-wrap{margin:0 auto;width:min(240px,100%)}
+
+/* miss */
+.miss{display:grid;gap:40px;align-items:center}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:460px;margin:0 auto;width:100%}
+.phones .phone{width:100%;border-radius:28px;padding:5px}
+.phones .phone img{border-radius:23px}
+.phones figure{margin:0}
+.phones figure:nth-child(2){margin-top:36px}
+.sequence{margin:28px 0 0;padding:0;list-style:none;border-left:1px solid var(--line)}
+.sequence li{padding:0 0 18px 20px;position:relative;font-size:17px;color:var(--ink-2);font-weight:400}
+.sequence li:last-child{padding-bottom:0}
+.sequence li::before{content:'';position:absolute;left:-4px;top:.6em;width:7px;height:7px;border-radius:50%;background:#3f3f46}
+.sequence li.hot::before{background:var(--red)}
+.sequence b{color:#fff;font-weight:700}
+.missline{margin-top:26px;padding:16px 18px;border-radius:12px;border:1px solid rgba(127,29,29,.5);background:#0a0a0a}
+.missline p{font-size:13px;color:var(--red-ink);text-transform:uppercase;letter-spacing:.1em}
+
+/* promises: one ruled ledger */
+.ledger{margin-top:30px;border-radius:1rem;overflow:hidden}
+.ledger .row{display:grid;gap:6px;padding:22px 22px;border-top:1px solid var(--line)}
+.ledger .row:first-child{border-top:0}
+.ledger h3{word-spacing:.16em;margin:0;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(24px,6vw,32px);line-height:1}
+.ledger p{color:var(--ink-2);font-size:16px;font-weight:400;max-width:34em}
+
+/* founder */
+.founder{display:grid;gap:26px}
+.note{font-size:clamp(21px,4.6vw,30px);line-height:1.35;font-weight:500;letter-spacing:-.015em;max-width:26em;color:#fff}
+.note + .note{margin-top:14px;color:var(--ink-2)}
+.sig{margin-top:22px;font-size:13px;color:var(--ink-3)}
+
+/* faq */
+.faq{margin-top:30px;max-width:760px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:18px;font-weight:700;letter-spacing:-.01em;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--ink-3);flex:none}
+details[open] summary::after{content:'\2212';color:var(--red-ink)}
+details p{padding:0 0 22px;color:var(--ink-2);font-size:16px;font-weight:400;max-width:36em}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 72px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 24px}
+footer a{font-size:14px;color:var(--ink-2);text-decoration:none;padding:8px 0;font-weight:500}
+footer a:hover{color:#fff}
+.handle{font-size:14px;color:var(--ink-3)}
+
+@media (min-width:880px){
+  .page{padding:0 40px}
+  .hero{grid-template-columns:1.12fr .88fr;grid-template-areas:"head card" "cta card";grid-template-rows:auto 1fr;column-gap:64px;row-gap:0;padding:96px 0 110px;align-items:start}
+  .hero-card{align-self:center}
+  .hero-cta{align-self:start;margin-top:32px}
+  .contract{padding:26px}
+  .how{grid-template-columns:1.05fr .8fr;gap:80px}
+  .how .phone-wrap{justify-self:center}
+  .miss{grid-template-columns:1fr 1fr;gap:80px}
+  .phones{margin:0}
+  .ledger .row{grid-template-columns:.9fr 1.1fr;gap:40px;align-items:baseline;padding:28px 32px}
+  .founder{grid-template-columns:.7fr 1.3fr;gap:80px}
+  section{padding:96px 0}
+}
+@media (max-width:379px){.stamp{font-size:18px}}
+@media (prefers-reduced-motion:reduce){
+  .js .stamp.slam{animation:none}
+  .js .stamp.wait{opacity:.92}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="page">
+
+<header class="nav">
+  <a class="brand" href="/welcome.html" aria-label="Ultimatum"><svg class="mark" aria-hidden="true" viewBox="-1 -2.5 27 27" fill="none"><circle cx="11" cy="13" r="9" fill="#0a0a0a" stroke="#e4e4e7" stroke-width="1.75"/><path d="M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95" fill="#0a0a0a" stroke="#e4e4e7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="m22 2-1.5 1.5" stroke="#e4e4e7" stroke-width="1.75" stroke-linecap="round"/><circle cx="21.6" cy="2.4" r="3.4" fill="#ef4444" fill-opacity=".3"/><circle cx="21.6" cy="2.4" r="1.7" fill="#ef4444"/></svg>Ultimatum</a>
+  <span class="nav-note">@tryultimatum</span>
+</header>
+
+<main>
+<!-- 1. HERO: the ticking contract -->
+<div class="hero">
+  <div class="hero-head">
+    <p class="label red">A deadline with a consequence</p>
+    <h1 class="display">Do it, or it goes out.</h1>
+    <p class="lede">Ultimatum puts a clock and a stake you chose on one task. Finish it and show proof before zero, or you pay what you wrote down.</p>
+  </div>
+
+  <div class="hero-card">
+    <div class="card card-armed contract">
+      <span class="stamp" style="top:16px;right:16px;font-size:15px;color:#ef4444" aria-hidden="true">Armed</span>
+      <h2 style="padding-right:110px">Send the scholarship essay</h2>
+      <p class="done">Done means: submitted on the portal</p>
+      <div class="readout mono" id="readout" role="img" aria-label="A sample countdown that starts at 25 minutes and restarts">
+        <span class="unit" aria-hidden="true"><b id="hh">00</b><span>H</span></span>
+        <span class="sep" aria-hidden="true">:</span>
+        <span class="unit" aria-hidden="true"><b id="mm">25</b><span>M</span></span>
+        <span class="sep" aria-hidden="true">:</span>
+        <span class="unit" aria-hidden="true"><b id="ss">00</b><span>S</span></span>
+      </div>
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <div class="contract-foot mono" aria-hidden="true"><span>Sample contract</span><span>25 min clock</span></div>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a class="btn" href="/">Open the web app</a>
+    <p class="quiet">iPhone app in the works.</p>
+  </div>
+</div>
+
+<!-- 2. HOW IT WORKS: the contract being written -->
+<section aria-labelledby="how-h">
+  <div class="how">
+    <div>
+      <p class="label">How it works</p>
+      <h2 class="display" id="how-h">Write the contract.</h2>
+      <p class="sec-lede" style="margin-bottom:30px">Four lines and it is armed. Once it is, you can only make it worse.</p>
+
+      <div class="card receipt" id="receipt">
+        <div class="receipt-body">
+          <div class="receipt-head">
+            <span class="label">Contract</span>
+          </div>
+          <div class="line">
+            <span class="n mono">01</span><h3>Name it</h3>
+            <p><span class="fill">I will send the scholarship essay</span><small>One task, and what counts as done.</small></p>
+          </div>
+          <div class="line">
+            <span class="n mono">02</span><h3>Set the clock</h3>
+            <p>25 minutes<small>Or tonight, or tomorrow at 9.</small></p>
+          </div>
+          <div class="line">
+            <span class="n mono">03</span><h3>Pick the stake</h3>
+            <p>A post you wrote now<small>Or a message to a partner who agreed, money to someone you name, or a penalty you do yourself.</small></p>
+          </div>
+          <div class="line">
+            <span class="n mono">04</span><h3>Prove it, or pay up</h3>
+            <p>A photo before zero<small>Add proof in time and it is defused. Miss, and you pay what you wrote.</small></p>
+          </div>
+        </div>
+        <div class="receipt-stub mono"><span>No. ULT-0001</span><span>Sample</span></div>
+        <span class="stamp wait" id="stamp" aria-hidden="true">Armed</span>
+      </div>
+    </div>
+
+    <figure class="phone-wrap" style="margin-block:0">
+      <div class="phone"><img src="/welcome/04c-create-stakes.jpg" width="480" height="1040" alt="The Ultimatum stake screen with six options, such as a post you wrote now, a text to a friend, or $20 to someone you would hate to pay"></div>
+      <figcaption class="phone-cap">Step 3, in the web app</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. WHEN YOU MISS -->
+<section aria-labelledby="miss-h">
+  <div class="miss">
+    <div>
+      <p class="label red">If you miss</p>
+      <h2 class="display" id="miss-h">You press the button.</h2>
+      <p class="sec-lede">The clock hits zero and the contract is marked missed. The app shows you the words you wrote and the buttons to use them. What happens next is up to your thumb.</p>
+      <ol class="sequence">
+        <li><b>Zero.</b> The contract is marked missed, and says by how much.</li>
+        <li><b>You see your words.</b> The post, the message or the penalty you agreed to.</li>
+        <li class="hot"><b>You decide.</b> Posting, sending and paying are things you do yourself.</li>
+      </ol>
+      <div class="missline"><p>Missed by 5m. You post it on LinkedIn.</p></div>
+    </div>
+    <div class="phones">
+      <figure>
+        <div class="phone"><img src="/welcome/05-countdown.jpg" width="480" height="1040" alt="An armed contract with 47 minutes left and the post you would make if you miss"></div>
+        <figcaption class="phone-cap">Armed</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="/welcome/05b-defused.jpg" width="480" height="1040" alt="A defused contract receipt reading Crisis averted"></div>
+        <figcaption class="phone-cap">Defused</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PROMISES -->
+<section aria-labelledby="prom-h">
+  <p class="label">Four promises</p>
+  <h2 class="display" id="prom-h">Scary for you. Safe for everyone else.</h2>
+  <div class="card ledger">
+    <div class="row"><h3>You press it</h3><p>Nothing ever posts or sends on its own.</p></div>
+    <div class="row"><h3>Friends opt in</h3><p>A friend only hears from you if they said yes to being your partner first.</p></div>
+    <div class="row"><h3>Stays with you</h3><p>Your photos stay on your device. No account, no tracking, no ads.</p></div>
+    <div class="row"><h3>On your honor</h3><p>Money stakes are a promise you keep. The app never charges you.</p></div>
+  </div>
+</section>
+
+<!-- 5. FOUNDER NOTE -->
+<section aria-labelledby="note-h">
+  <!-- DRAFT FOR AVIGAIL TO REWRITE. Built only from docs/FACTS.md. -->
+  <div class="founder">
+    <div>
+      <p class="label">From the maker</p>
+      <h2 class="display" id="note-h" style="font-size:clamp(30px,7vw,44px)">Why I built it</h2>
+    </div>
+    <div>
+      <p class="note">I'm Avigail. I graduated valedictorian, and I have ADHD, which means my brain only moves when a deadline is real.</p>
+      <p class="note">Nothing I tried could make one real. So I built the tool I needed, and this is it.</p>
+      <p class="sig">Avigail, <a href="https://instagram.com/abundancewithavigail" rel="noopener">@abundancewithavigail</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section aria-labelledby="faq-h">
+  <p class="label">Questions</p>
+  <h2 class="display" id="faq-h">Straight answers.</h2>
+  <div class="faq">
+    <details><summary>Does it post for me?</summary><p>No. If you miss, the app shows you the words you wrote and the buttons to share them. You press the button.</p></details>
+    <details><summary>Does it take my money?</summary><p>No. Money stakes are a pledge on your honor between you and the person you named. The app never charges you.</p></details>
+    <details><summary>Can I cheat?</summary><p>Yes. It runs on your phone, so you can skip the proof or ignore a miss. It is a commitment device, and it only works if you keep your word to yourself.</p></details>
+    <details><summary>Who sees my photos?</summary><p>Nobody. Proof photos stay on your device.</p></details>
+    <details><summary>Is there an account?</summary><p>No account and no sign-up. Open it and start a contract.</p></details>
+    <details><summary>Can I back out once it is armed?</summary><p>You have 2 minutes to disarm it. After that you can only make it worse, with harsher stakes or a shorter clock.</p></details>
+    <details><summary>Is it free?</summary><p>The web app is free to use right now.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <nav aria-label="Footer"><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a></nav>
+  <span class="handle">@tryultimatum</span>
+</footer>
+
+</div>
+<script>
+(function(){
+  var TOTAL=1500,HOLD=2,N=24,start=Date.now();
+  var hh=document.getElementById('hh'),mm=document.getElementById('mm'),ss=document.getElementById('ss'),
+      ro=document.getElementById('readout'),tk=document.getElementById('ticks'),ticks=[];
+  for(var i=0;i<N;i++){var t=document.createElement('i');tk.appendChild(t);ticks.push(t)}
+  var last=-1;
+  function p(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var e=Math.floor((Date.now()-start)/1000)%(TOTAL+HOLD);
+    var rem=e>=TOTAL?0:TOTAL-e;
+    if(rem===last)return;last=rem;
+    hh.textContent=p(Math.floor(rem/3600));
+    mm.textContent=p(Math.floor(rem%3600/60));
+    ss.textContent=p(rem%60);
+    ro.className='readout mono'+(rem>0&&rem<10?' final':'');
+    var on=Math.ceil(rem/TOTAL*N),first=N-on;
+    for(var i=0;i<N;i++){ticks[i].className=i>=first?(i===first?'on edge':'on'):''}
+  }
+  tick();setInterval(tick,250);
+
+  var st=document.getElementById('stamp');
+  function slam(){st.className='stamp slam'}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){slam();io.disconnect()}})},{threshold:.55});
+    io.observe(document.getElementById('receipt'));
+  }else slam();
+})();
+</script>
+</body>
+</html>
