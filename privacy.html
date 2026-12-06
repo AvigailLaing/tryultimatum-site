@@ -14,6 +14,7 @@ main{max-width:680px;margin:0 auto;padding:48px 20px 96px}
 .brand{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.05em;font-size:20px;color:#fff;text-decoration:none}
 h1{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.05em;font-size:44px;line-height:1;margin:40px 0 8px}
 h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:#f87171;margin:40px 0 8px}
+.note{border:1px solid #f87171;border-radius:8px;padding:12px 14px;margin:24px 0 0;color:#fff;font-size:15px}
 p,li{color:#d4d4d8;font-size:17px}small{color:#8f8f99}a{color:#fff}
 </style>
 <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -23,29 +24,55 @@ p,li{color:#d4d4d8;font-size:17px}small{color:#8f8f99}a{color:#fff}
 <body><main>
 <a class="brand" href="/">Ultimatum</a>
 <h1>Privacy</h1>
-<small>Last updated December 5, 2026</small>
+<small>Last updated: December 5, 2026</small>
+<p class="note">Draft. Not yet reviewed by a lawyer. Automatic sending and card holds are not switched on yet.</p>
 <h2>The short version</h2>
-<p>Ultimatum has no account, no server and no tracking. What you put in the app stays on your device.</p>
-<h2>What the app stores, and where</h2>
+<p>Today, Ultimatum has no account, no server and no tracking. What you put in the app stays on your device. When you switch on automatic consequences, the contracts you choose to send are stored on our server so they can go out at the deadline. Both cases are described below. See also our <a href="/terms.html">Terms</a>.</p>
+<h2>Today: what the app stores, and where</h2>
 <ul>
 <li>Your contracts, partners, settings and record are saved on your device only.</li>
 <li>Photos you add as proof or collateral are saved on your device only.</li>
 <li>We do not receive any of it. We cannot see it, and we cannot restore it if you delete the app. You can export a backup file from Settings.</li>
-</ul>
-<h2>What leaves your device</h2>
-<ul>
-<li>Nothing leaves on its own. The app never sends or posts for you.</li>
+<li>Optional anonymous counts: if you choose to share them, we receive counts of how the app is used, with no contract text and nothing that identifies you.</li>
+<li>Optional AI proof check: off by default and off in this version. If you turn it on in a version that offers it, the proof photo you submit is sent to Google's Gemini service to be checked. We do not keep a copy.</li>
 <li>When you tap Share, Email or Copy, your device's own share sheet or mail app sends what you chose, from your own accounts.</li>
-<li>Optional AI proof check: off by default. If you turn it on in a version that offers it, the proof photo you submit is sent to Google's Gemini service to be checked. We do not keep a copy.</li>
 </ul>
-<h2>Partners</h2>
-<p>If you add a partner, their name and email are stored on your device so you can write to them. A partner must accept your invite first and can ask to be removed at any time. The invite page does not save anything about them.</p>
+<h2>When you switch on automatic consequences</h2>
+<p>These features are not switched on yet. Once they are, and only for contracts where you choose automatic sending, our server stores:</p>
+<ul>
+<li>A random device id hash. The app makes a random key on your device and we keep only a hash of it. There is no account.</li>
+<li>The contract id, title, deadline and the consequence text you wrote.</li>
+<li>Your partner's name and email or phone number, and whether and when they agreed.</li>
+<li>For connected X or LinkedIn accounts, access tokens, encrypted at rest.</li>
+<li>Stripe payment intent ids for card holds.</li>
+</ul>
+<p>We never receive or store card numbers. They go straight to Stripe.</p>
+<h2>Who processes it</h2>
+<ul>
+<li>Resend sends emails.</li>
+<li>Twilio sends text messages.</li>
+<li>X and LinkedIn receive the posts you wrote, on your own account.</li>
+<li>Stripe handles card holds and captures.</li>
+<li>[HOST] hosts our server.</li>
+</ul>
+<p>Each receives only what it needs to do its job. App locking on iPhone uses Apple's Screen Time. The apps you pick are opaque tokens that stay on your device and are never sent to us.</p>
+<h2>How long we keep it</h2>
+<ul>
+<li>Contracts are deleted [30] days after they end.</li>
+<li>Partners and connected accounts are kept until you or the partner remove them.</li>
+</ul>
+<h2>Partners and their rights</h2>
+<p>A partner is contacted only after they agree on a page we send them. Every message has a stop link, and a text reply of STOP stops that number. Once someone stops, we send them nothing more. A partner can also email us to have their details deleted.</p>
 <h2>What we don't do</h2>
-<p>No analytics. No advertising. No tracking across apps or sites. No selling of data. No collection of contacts, location or identifiers.</p>
-<h2>Children</h2>
-<p>Ultimatum is not for children under 13, and the app asks you to confirm you are 13 or older.</p>
+<p>No analytics inside your contracts. No advertising. No tracking across apps or sites. No selling of data. No collection of your contacts, location or advertising identifiers.</p>
 <h2>Deleting your data</h2>
-<p>Settings → Delete all my data removes everything from the device. Deleting the app does the same.</p>
+<ul>
+<li>On your device: Settings, then Delete all my data, removes everything from the device. Deleting the app does the same.</li>
+<li>On our server: disconnect any connected account in the app, which deletes its tokens, and email <a href="mailto:support@tryultimatum.com">support@tryultimatum.com</a> from the address you used and we will delete your contracts and partner records.</li>
+</ul>
+<h2>Children</h2>
+<p>Ultimatum is not for children under 13, and the app asks you to confirm you are 13 or older. We do not knowingly collect data from anyone under 13. If you think we have, email us and we will delete it.</p>
 <h2>Contact</h2>
 <p><a href="mailto:support@tryultimatum.com">support@tryultimatum.com</a></p>
+<p><a href="/terms.html">Terms</a></p>
 </main></body></html>
